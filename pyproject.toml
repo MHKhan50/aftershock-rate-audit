@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aftershock-rate-audit"
+version = "0.1.0"
+description = "How well do simple decay-rate models forecast aftershock counts? A multi-sequence audit on USGS ComCat"
+requires-python = ">=3.9"
+authors = [{ name = "Muzammal Hussain" }]
+license = { text = "MIT" }
+dependencies = ["numpy>=1.23", "scipy>=1.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+aftershock-audit = "aftershock_audit.study:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
