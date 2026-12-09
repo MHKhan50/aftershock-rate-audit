@@ -1,0 +1,95 @@
+{
+ "3": {
+  "fit_minus_generic_per_event": -0.5965323630549831,
+  "ci95": [
+   -0.816286840643486,
+   -0.4183510803335037
+  ],
+  "fit_better": 63,
+  "sequences": 202,
+  "by_early_events": {
+   "<10": {
+    "sequences": 91,
+    "per_event": -1.2017194774804252,
+    "fit_better_share": 0.24175824175824176
+   },
+   "10-29": {
+    "sequences": 72,
+    "per_event": -0.5087548194666648,
+    "fit_better_share": 0.3888888888888889
+   },
+   "30-99": {
+    "sequences": 32,
+    "per_event": -0.4892366147090809,
+    "fit_better_share": 0.34375
+   },
+   "100+": {
+    "sequences": 7,
+    "per_event": -0.49841824558650294,
+    "fit_better_share": 0.2857142857142857
+   }
+  }
+ },
+ "7": {
+  "fit_minus_generic_per_event": -0.2786946941455976,
+  "ci95": [
+   -0.45709403736477616,
+   -0.1564932471380604
+  ],
+  "fit_better": 87,
+  "sequences": 219,
+  "by_early_events": {
+   "<10": {
+    "sequences": 83,
+    "per_event": -0.7405236438296539,
+    "fit_better_share": 0.3373493975903614
+   },
+   "10-29": {
+    "sequences": 87,
+    "per_event": -0.6691241670394439,
+    "fit_better_share": 0.42528735632183906
+   },
+   "30-99": {
+    "sequences": 41,
+    "per_event": -0.18969520850663626,
+    "fit_better_share": 0.4146341463414634
+   },
+   "100+": {
+    "sequences": 8,
+    "per_event": 0.017004780047922642,
+    "fit_better_share": 0.625
+   }
+  }
+ },
+ "14": {
+  "fit_minus_generic_per_event": -0.19947900535842863,
+  "ci95": [
+   -0.34689818119423876,
+   -0.0928725879082153
+  ],
+  "fit_better": 92,
+  "sequences": 232,
+  "by_early_events": {
+   "<10": {
+    "sequences": 85,
+    "per_event": -0.6762057663468274,
+    "fit_better_share": 0.3764705882352941
+   },
+   "10-29": {
+    "sequences": 92,
+    "per_event": -0.38714883019430024,
+    "fit_better_share": 0.42391304347826086
+   },
+   "30-99": {
+    "sequences": 45,
+    "per_event": -0.20177324179090445,
+    "fit_better_share": 0.35555555555555557
+   },
+   "100+": {
+    "sequences": 10,
+    "per_event": 0.015225329581057816,
+    "fit_better_share": 0.5
+   }
+  }
+ }
+}

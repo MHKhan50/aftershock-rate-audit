@@ -1,0 +1,146 @@
+{
+ "mainshocks_selected": 699,
+ "by_fit_days": {
+  "3": {
+   "sequences": 202,
+   "test_aftershocks": 2915,
+   "models": {
+    "constant": {
+     "info_gain_per_event": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "sequences_better_than_constant": 0,
+     "n_test_pass_share": 0.0,
+     "median_observed_over_expected": 0.022556390977443604
+    },
+    "omori_fit": {
+     "info_gain_per_event": 25.738057602378642,
+     "ci95": [
+      21.828236672416974,
+      30.077014563161217
+     ],
+     "sequences_better_than_constant": 201,
+     "n_test_pass_share": 0.4405940594059406,
+     "median_observed_over_expected": 1.1371114438360732
+    },
+    "omori_generic": {
+     "info_gain_per_event": 26.334589965433622,
+     "ci95": [
+      22.597793563745203,
+      30.927969996883714
+     ],
+     "sequences_better_than_constant": 202,
+     "n_test_pass_share": 0.6831683168316832,
+     "median_observed_over_expected": 0.7867648787056436
+    },
+    "rj_generic": {
+     "info_gain_per_event": 26.209586656611066,
+     "ci95": [
+      22.3777609132395,
+      30.614285443885894
+     ],
+     "sequences_better_than_constant": 202,
+     "n_test_pass_share": 0.5594059405940595,
+     "median_observed_over_expected": 0.9339982155851025
+    }
+   },
+   "omori_fit_p_median": 1.35
+  },
+  "7": {
+   "sequences": 219,
+   "test_aftershocks": 2111,
+   "models": {
+    "constant": {
+     "info_gain_per_event": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "sequences_better_than_constant": 0,
+     "n_test_pass_share": 0.0,
+     "median_observed_over_expected": 0.036020583190394515
+    },
+    "omori_fit": {
+     "info_gain_per_event": 16.05269516912239,
+     "ci95": [
+      13.066590422791133,
+      19.286276111766416
+     ],
+     "sequences_better_than_constant": 218,
+     "n_test_pass_share": 0.5525114155251142,
+     "median_observed_over_expected": 0.988079675593626
+    },
+    "omori_generic": {
+     "info_gain_per_event": 16.331389863267987,
+     "ci95": [
+      13.457411154472403,
+      19.740651667835664
+     ],
+     "sequences_better_than_constant": 218,
+     "n_test_pass_share": 0.8127853881278538,
+     "median_observed_over_expected": 0.8411202003663207
+    },
+    "rj_generic": {
+     "info_gain_per_event": 16.211405706579296,
+     "ci95": [
+      13.584728837747111,
+      19.4875453365311
+     ],
+     "sequences_better_than_constant": 218,
+     "n_test_pass_share": 0.680365296803653,
+     "median_observed_over_expected": 0.8969059475479891
+    }
+   },
+   "omori_fit_p_median": 1.3
+  },
+  "14": {
+   "sequences": 232,
+   "test_aftershocks": 1464,
+   "models": {
+    "constant": {
+     "info_gain_per_event": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "sequences_better_than_constant": 0,
+     "n_test_pass_share": 0.0,
+     "median_observed_over_expected": 0.050724637681159444
+    },
+    "omori_fit": {
+     "info_gain_per_event": 10.479389237821485,
+     "ci95": [
+      8.099607052085418,
+      13.144546915017282
+     ],
+     "sequences_better_than_constant": 229,
+     "n_test_pass_share": 0.6724137931034483,
+     "median_observed_over_expected": 0.7458549636515942
+    },
+    "omori_generic": {
+     "info_gain_per_event": 10.678868243179915,
+     "ci95": [
+      8.188484477269578,
+      13.325271819384835
+     ],
+     "sequences_better_than_constant": 228,
+     "n_test_pass_share": 0.8620689655172413,
+     "median_observed_over_expected": 0.8659273582361587
+    },
+    "rj_generic": {
+     "info_gain_per_event": 10.550387551802432,
+     "ci95": [
+      8.229973943273615,
+      13.213252088954693
+     ],
+     "sequences_better_than_constant": 229,
+     "n_test_pass_share": 0.7370689655172413,
+     "median_observed_over_expected": 0.8388814903480548
+    }
+   },
+   "omori_fit_p_median": 1.2
+  }
+ }
+}

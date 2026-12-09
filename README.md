@@ -64,6 +64,18 @@ Reasenberg-Jones, which uses only the mainshock magnitude and no aftershock data
 
 ![N-test pass rates](results/comcat_m65/n_test_pass.png)
 
+### Sensitivity to the aftershock magnitude cut-off
+
+The same 699 mainshocks were re-run with aftershocks of M ≥ 4.0 and M ≥ 5.0 (`results/comcat_m40/`, `results/comcat_m50/`).
+
+| Cut-off | Sequences (3 / 7 / 14 days) | Fitted minus generic, 3 days | 14 days | N-test pass after 3 days, generic vs fitted |
+|---|---|---|---|---|
+| M ≥ 4.0 | 462 / 490 / 511 | −0.11 [−0.27, +0.02] | +0.10 [−0.00, +0.18] | 52% vs 33% |
+| M ≥ 4.5 (main) | 368 / 402 / 423 | −0.26 [−0.45, −0.11] | +0.03 [−0.10, +0.14] | 59% vs 36% |
+| M ≥ 5.0 | 202 / 219 / 232 | −0.60 [−0.82, −0.42] | −0.20 [−0.35, −0.09] | 68% vs 44% |
+
+The fewer aftershocks a cut-off leaves to fit, the worse the fitted decay does: at M ≥ 5.0 it loses at every window, while at M ≥ 4.0 it matches the generic decay and is marginally better after two weeks. The generic Omori decay is better calibrated at every cut-off. The fully generic Reasenberg-Jones model over-predicts at M ≥ 4.0 (median observed/expected 0.66, N-test pass 31% after 3 days), as its global productivity is not tuned for that magnitude range.
+
 **In practice:** in the first days after a large earthquake, a generic decay is the safer forecast; a sequence-specific fit should be blended in only as aftershocks accumulate, as operational systems do.
 
 `scripts/paired_comparison.py` recomputes the paired comparison and both figures from `per_sequence.csv`.
