@@ -48,7 +48,7 @@ The selection rule found **699 mainshocks**. A sequence is scored only if at lea
 
 **1. Every decaying model beats a constant rate by a wide margin** (+17 nats per aftershock after 3 days, +6.6 after 14). This is a sanity check: a constant rate extrapolated from the first days over-predicts later activity about 30-fold.
 
-**2. Fitting Omori to the sequence itself did not beat generic parameters.** Log-likelihood per test aftershock, fitted minus generic Omori, with 95% intervals from resampling sequences:
+**2. Fitting Omori's decay to the sequence itself did not beat the generic decay.** Both models take their level from the aftershocks in the fitting window; the fitted model also estimates the decay (p, c), while the generic one fixes it at p = 1.08, c = 0.05 days. Log-likelihood per test aftershock, fitted minus generic Omori, with 95% intervals from resampling sequences:
 
 | Fitting window | Fitted minus generic | Sequences where the fit was better |
 |---|---|---|
@@ -56,7 +56,7 @@ The selection rule found **699 mainshocks**. A sequence is scored only if at lea
 | First 7 days | −0.06 [−0.22, +0.06] | 144 of 402 (36%) |
 | First 14 days | +0.03 [−0.10, +0.14] | 183 of 423 (43%) |
 
-After 3 days the fitted model is worse, and worst when few aftershocks were recorded (−1.07 per aftershock with fewer than 10). After one or two weeks the two are equivalent; only sequences with 100 or more early aftershocks gain slightly from their own fit.
+Reasenberg-Jones, which uses only the mainshock magnitude and no aftershock data, did about as well as the fitted model (+17.4 against +17.3 per aftershock after 3 days). After 3 days the fitted model is worse, and worst when few aftershocks were recorded (−1.07 per aftershock with fewer than 10). After one or two weeks the two are equivalent; only sequences with 100 or more early aftershocks gain slightly from their own fit.
 
 ![Fitted minus generic by number of early aftershocks](results/comcat_m65/fit_vs_generic.png)
 
@@ -64,7 +64,7 @@ After 3 days the fitted model is worse, and worst when few aftershocks were reco
 
 ![N-test pass rates](results/comcat_m65/n_test_pass.png)
 
-**In practice:** in the first days after a large earthquake, generic aftershock parameters are the safer forecast; a sequence-specific fit should be blended in only as aftershocks accumulate, as operational systems do.
+**In practice:** in the first days after a large earthquake, a generic decay is the safer forecast; a sequence-specific fit should be blended in only as aftershocks accumulate, as operational systems do.
 
 `scripts/paired_comparison.py` recomputes the paired comparison and both figures from `per_sequence.csv`.
 
