@@ -1,0 +1,95 @@
+{
+ "3": {
+  "fit_minus_generic_per_event": -0.26317274888427233,
+  "ci95": [
+   -0.4530712815301768,
+   -0.10630506672524694
+  ],
+  "fit_better": 122,
+  "sequences": 368,
+  "by_early_events": {
+   "<10": {
+    "sequences": 103,
+    "per_event": -1.0712373564952797,
+    "fit_better_share": 0.27184466019417475
+   },
+   "10-29": {
+    "sequences": 144,
+    "per_event": -0.5995612039512035,
+    "fit_better_share": 0.3333333333333333
+   },
+   "30-99": {
+    "sequences": 85,
+    "per_event": -0.22712123219903174,
+    "fit_better_share": 0.4
+   },
+   "100+": {
+    "sequences": 36,
+    "per_event": -0.12371356979426895,
+    "fit_better_share": 0.3333333333333333
+   }
+  }
+ },
+ "7": {
+  "fit_minus_generic_per_event": -0.060519249345428176,
+  "ci95": [
+   -0.2209707108162249,
+   0.056886713494874716
+  ],
+  "fit_better": 144,
+  "sequences": 402,
+  "by_early_events": {
+   "<10": {
+    "sequences": 116,
+    "per_event": -0.8400224487898621,
+    "fit_better_share": 0.3620689655172414
+   },
+   "10-29": {
+    "sequences": 145,
+    "per_event": -0.36249337924552993,
+    "fit_better_share": 0.3310344827586207
+   },
+   "30-99": {
+    "sequences": 92,
+    "per_event": -0.20830747819387246,
+    "fit_better_share": 0.358695652173913
+   },
+   "100+": {
+    "sequences": 49,
+    "per_event": 0.10190203403570412,
+    "fit_better_share": 0.42857142857142855
+   }
+  }
+ },
+ "14": {
+  "fit_minus_generic_per_event": 0.030599598527155582,
+  "ci95": [
+   -0.10333774863865783,
+   0.1366433813009413
+  ],
+  "fit_better": 183,
+  "sequences": 423,
+  "by_early_events": {
+   "<10": {
+    "sequences": 127,
+    "per_event": -0.10492627143543895,
+    "fit_better_share": 0.47244094488188976
+   },
+   "10-29": {
+    "sequences": 144,
+    "per_event": 0.04134200554485569,
+    "fit_better_share": 0.3958333333333333
+   },
+   "30-99": {
+    "sequences": 96,
+    "per_event": -0.10894036885031869,
+    "fit_better_share": 0.4270833333333333
+   },
+   "100+": {
+    "sequences": 56,
+    "per_event": 0.0845520929531835,
+    "fit_better_share": 0.44642857142857145
+   }
+  }
+ }
+}

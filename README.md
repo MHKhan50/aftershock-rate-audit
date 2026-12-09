@@ -6,8 +6,7 @@ each model only on days it has not seen.
 
 Version `0.1.0` · Python 3.9+ · numpy, scipy · CPU · data: USGS ComCat (downloaded, not redistributed)
 
-**Status:** code and tests ready. The first full run is a Kaggle CPU notebook (`notebooks/aftershock_audit_cpu.ipynb`);
-results will be added here.
+**Status:** first full run done on Kaggle CPU (`notebooks/aftershock_audit_cpu.ipynb`); results below.
 
 ## Design
 **Mainshocks: a fixed rule, not hand-picked.** All ComCat events with M ≥ 6.5 and depth ≤ 70 km from 2000-01-01 to
@@ -42,6 +41,32 @@ python -m aftershock_audit.study --cache data/comcat --out results
 ```
 Every ComCat query is cached and recorded with its URL, SHA-256 and retrieval time in
 `data/comcat/provenance.jsonl`.
+
+## Results (USGS ComCat, M ≥ 6.5 mainshocks 2000-2023)
+
+The selection rule found **699 mainshocks**. A sequence is scored only if at least 5 aftershocks of M ≥ 4.5 fell in the fitting window, which leaves 368 sequences when fitting on the first 3 days, 402 on the first 7 and 423 on the first 14. Every model forecasts the rest of the first 60 days. Full tables: `results/comcat_m65/`.
+
+**1. Every decaying model beats a constant rate by a wide margin** (+17 nats per aftershock after 3 days, +6.6 after 14). This is a sanity check: a constant rate extrapolated from the first days over-predicts later activity about 30-fold.
+
+**2. Fitting Omori to the sequence itself did not beat generic parameters.** Log-likelihood per test aftershock, fitted minus generic Omori, with 95% intervals from resampling sequences:
+
+| Fitting window | Fitted minus generic | Sequences where the fit was better |
+|---|---|---|
+| First 3 days | **−0.26** [−0.45, −0.11] | 122 of 368 (33%) |
+| First 7 days | −0.06 [−0.22, +0.06] | 144 of 402 (36%) |
+| First 14 days | +0.03 [−0.10, +0.14] | 183 of 423 (43%) |
+
+After 3 days the fitted model is worse, and worst when few aftershocks were recorded (−1.07 per aftershock with fewer than 10). After one or two weeks the two are equivalent; only sequences with 100 or more early aftershocks gain slightly from their own fit.
+
+![Fitted minus generic by number of early aftershocks](results/comcat_m65/fit_vs_generic.png)
+
+**3. The generic models are also better calibrated.** The share of sequences whose observed count passed the N-test (2.5%-97.5% Poisson range) was 59% for generic Omori against 36% for the fitted model after 3 days, rising to 70% against 59% after 14 days. The fitted model tends to under-predict (median observed/expected 1.38 after 3 days, against 1.13 for generic Omori and 1.08 for Reasenberg-Jones).
+
+![N-test pass rates](results/comcat_m65/n_test_pass.png)
+
+**In practice:** in the first days after a large earthquake, generic aftershock parameters are the safer forecast; a sequence-specific fit should be blended in only as aftershocks accumulate, as operational systems do.
+
+`scripts/paired_comparison.py` recomputes the paired comparison and both figures from `per_sequence.csv`.
 
 ## Limitations
 - A global catalogue at M ≥ 4.5 misses many small aftershocks. Completeness is worse in the first hours and in
