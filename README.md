@@ -1,5 +1,7 @@
 # Aftershock Rate Audit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25127969.svg)](https://doi.org/10.5281/zenodo.25127969)
+
 **Question.** After a large earthquake, how well do simple rate models forecast the number of aftershocks in the
 following weeks? This repository tests them on every shallow M6.5+ mainshock worldwide from 2000 to 2023, scoring
 each model only on days it has not seen.
