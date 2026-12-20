@@ -104,3 +104,9 @@ The fewer aftershocks a cut-off leaves to fit, the worse the fitted decay does: 
 
 ## Licence
 Code: MIT. Earthquake data: USGS (public domain), not redistributed.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
