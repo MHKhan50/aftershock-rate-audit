@@ -46,15 +46,15 @@ def run(cache: str, out: str, days: int = 60, fit_days=(3, 7, 14), min_mag: floa
     return summary
 
 
-def summarise(rows, n_mains, n_boot=2000, seed=0):
+def summarise(rows, n_mains, n_boot=2000, seed=0, models=MODELS):
     rng = np.random.default_rng(seed); res = {"mainshocks_selected": n_mains, "by_fit_days": {}}
     for fd in sorted({r["fit_days"] for r in rows}):
         seqs = sorted({r["id"] for r in rows if r["fit_days"] == fd})
         get = {(r["id"], r["model"]): r for r in rows if r["fit_days"] == fd}
         n_test = np.array([get[(s, "constant")]["n_test"] for s in seqs], float)
-        ll = {m: np.array([get[(s, m)]["log_lik"] for s in seqs]) for m in MODELS}
+        ll = {m: np.array([get[(s, m)]["log_lik"] for s in seqs]) for m in models}
         block = {"sequences": len(seqs), "test_aftershocks": int(n_test.sum()), "models": {}}
-        for m in MODELS:
+        for m in models:
             d = ll[m] - ll["constant"]
             ig = d.sum() / n_test.sum()
             boots = [(d[ix].sum() / n_test[ix].sum()) for ix in (rng.integers(0, len(seqs), len(seqs)) for _ in range(n_boot))]

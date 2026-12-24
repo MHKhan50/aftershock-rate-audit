@@ -88,6 +88,16 @@ def select_mainshocks(cache: Path, start="2000-01-01", end="2023-12-31", min_mag
     return keep
 
 
+def aftershock_events(cache: Path, main: Dict, days: int = 60, min_mag: float = 4.5):
+    """Times (days after the mainshock) and magnitudes of M>=min_mag events within the search radius, sorted by time."""
+    rows = query(cache, starttime=_iso(main["time_ms"]), endtime=_iso(main["time_ms"] + int(days * 864e5)),
+                 latitude=main["lat"], longitude=main["lon"], maxradiuskm=round(radius_km(main["mag"]), 1),
+                 minmagnitude=min_mag)
+    ev = [((r["time_ms"] - main["time_ms"]) / 864e5, r["mag"]) for r in rows if r["id"] != main["id"]]
+    ev = sorted(e for e in ev if 0 < e[0] <= days)
+    return np.array([e[0] for e in ev]), np.array([e[1] for e in ev])
+
+
 def aftershocks(cache: Path, main: Dict, days: int = 60, min_mag: float = 4.5) -> np.ndarray:
     """Times (days after the mainshock) of M>=min_mag events within the search radius, excluding the mainshock."""
     rows = query(cache, starttime=_iso(main["time_ms"]), endtime=_iso(main["time_ms"] + int(days * 864e5)),

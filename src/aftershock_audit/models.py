@@ -6,6 +6,9 @@ Every model is fitted on the first `fit_days` days only and forecasts the daily 
   omori_fit     Omori-Utsu rate K (t + c)^-p with K, c and p fitted to the fitting window by Poisson likelihood
   omori_generic Omori-Utsu with p and c fixed at generic values (p = 1.08, c = 0.05 days; Reasenberg and Jones,
                 1989) and only the productivity K fitted to the fitting window
+  omori_map     Omori-Utsu with c and p drawn towards the generic values by priors (p ~ N(1.08, 0.25),
+                log10 c ~ N(log10 0.05, 0.75)): a sequence-specific fit that leans on the generic decay when the
+                sequence has few aftershocks and on its own data when it has many
   rj_generic    Reasenberg-Jones with all parameters generic (a = -1.67, b = 0.91, p = 1.08, c = 0.05): uses the
                 mainshock magnitude only, no aftershock data
 The expected count in a day [t1, t2] is the integral of the rate, so the first hours are handled exactly."""
@@ -51,6 +54,25 @@ def fit_omori(y_fit: np.ndarray, c_grid=C_GRID, p_grid=P_GRID) -> Dict:
     return {"k": best[1], "c": best[2], "p": float(best[3])}
 
 
+P_PRIOR = (1.08, 0.25)
+LOGC_PRIOR = (np.log10(0.05), 0.75)
+C_FINE = tuple(np.round(10 ** np.arange(-3, 0.01, 0.1), 5))
+
+
+def fit_omori_map(y_fit: np.ndarray, c_grid=C_FINE, p_grid=P_GRID) -> Dict:
+    """Maximum a posteriori (c, p) with Gaussian priors centred on the generic decay; K is profiled out."""
+    d = np.arange(len(y_fit)); best = None
+    for c in c_grid:
+        for p in p_grid:
+            g = omori_integral(d, d + 1, c, p)
+            k = max(y_fit.sum(), 1e-9) / g.sum()
+            lp = (poisson_ll(y_fit, k * g) - 0.5 * ((p - P_PRIOR[0]) / P_PRIOR[1]) ** 2
+                  - 0.5 * ((np.log10(c) - LOGC_PRIOR[0]) / LOGC_PRIOR[1]) ** 2)
+            if best is None or lp > best[0]:
+                best = (lp, k, c, p)
+    return {"k": best[1], "c": float(best[2]), "p": float(best[3])}
+
+
 def forecasts(y: np.ndarray, mag: float, fit_days: int, min_mag: float) -> Dict[str, np.ndarray]:
     days = len(y); d = np.arange(fit_days, days); yf = y[:fit_days]
     out = {"constant": np.full(len(d), max(yf.mean(), 1e-9))}
@@ -62,6 +84,8 @@ def forecasts(y: np.ndarray, mag: float, fit_days: int, min_mag: float) -> Dict[
     out["omori_generic"] = k_gen * omori_integral(d, d + 1, g["c"], g["p"])
     k_rj = 10 ** (g["a"] + g["b"] * (mag - min_mag))
     out["rj_generic"] = k_rj * omori_integral(d, d + 1, g["c"], g["p"])
+    fm = fit_omori_map(yf)
+    out["omori_map"] = fm["k"] * omori_integral(d, d + 1, fm["c"], fm["p"])
     out["_omori_params"] = f
     return out
 
