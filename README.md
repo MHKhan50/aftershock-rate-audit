@@ -44,6 +44,20 @@ python -m aftershock_audit.study --cache data/comcat --out results
 Every ComCat query is cached and recorded with its URL, SHA-256 and retrieval time in
 `data/comcat/provenance.jsonl`.
 
+### Extended study: ETAS and a prior-weighted Omori fit
+`python -m aftershock_audit.extended` adds two models on the same sequences and held-out days:
+- `omori_map`: Omori-Utsu with c and p drawn towards the generic decay by priors, so a sequence with few aftershocks
+  leans on the generic values and one with many on its own data;
+- `etas`: temporal ETAS (mainshock productivity fitted separately, secondary triggering with alpha = 0.8), forecast
+  as the mean of 500 simulated continuations with Gutenberg-Richter magnitudes.
+
+ETAS is simulated, so the mainshocks can be split into shards and merged:
+```bash
+python -m aftershock_audit.extended --cache data/comcat --out results/ext/shard0 --shard 0 --of 5   # ... shard 4
+python -m aftershock_audit.extended --merge results/ext/shard0 results/ext/shard1 results/ext/shard2 results/ext/shard3 results/ext/shard4 --out results/ext
+```
+Kaggle (CPU, Internet on): `notebooks/aftershock_etas_shard{0..4}_cpu.ipynb`.
+
 ## Results (USGS ComCat, M ≥ 6.5 mainshocks 2000-2023)
 
 The selection rule found **699 mainshocks**. A sequence is scored only if at least 5 aftershocks of M ≥ 4.5 fell in the fitting window, which leaves 368 sequences when fitting on the first 3 days, 402 on the first 7 and 423 on the first 14. Every model forecasts the rest of the first 60 days. Full tables: `results/comcat_m65/`.
