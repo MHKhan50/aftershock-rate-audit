@@ -9,7 +9,7 @@ description = "How well do simple decay-rate models forecast aftershock counts? 
 requires-python = ">=3.9"
 authors = [{ name = "Muzammal Hussain" }]
 license = { text = "MIT" }
-dependencies = ["numpy>=1.23", "scipy>=1.9"]
+dependencies = ["numpy>=1.23", "scipy>=1.9", "pandas>=1.5", "matplotlib>=3.6"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
