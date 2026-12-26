@@ -7,7 +7,7 @@
 following weeks? This repository tests them on every shallow M6.5+ mainshock worldwide from 2000 to 2023, scoring
 each model only on days it has not seen.
 
-Version `0.1.0` · Python 3.9+ · numpy, scipy · CPU · data: USGS ComCat (downloaded, not redistributed)
+Version `0.2.0` · Python 3.9+ · numpy, scipy · CPU · data: USGS ComCat (downloaded, not redistributed)
 
 **Status:** first full run done on Kaggle CPU (`notebooks/aftershock_audit_cpu.ipynb`); results below.
 
@@ -83,17 +83,57 @@ The fewer aftershocks a cut-off leaves to fit, the worse the fitted decay does: 
 
 `scripts/paired_comparison.py` recomputes the paired comparison and both figures from `per_sequence.csv`.
 
+## Extended study: a prior-weighted Omori fit and temporal ETAS
+
+`src/aftershock_audit/extended.py` adds two models to the same sequences and held-out days: `omori_map`, an
+Omori-Utsu fit pulled towards the generic parameters by a prior, and temporal **ETAS**, which lets every aftershock
+trigger its own aftershocks and forecasts by simulation (500 simulated continuations per sequence, magnitudes from a
+Gutenberg-Richter law with the b-value estimated from the fitting window). The 699 mainshocks were split into five
+shards on Kaggle CPU (`notebooks/aftershock_etas_shard*_cpu.ipynb`, 10 to 39 minutes each) and merged with
+`python -m aftershock_audit.extended --merge`. Results: `results/ext/`.
+
+![Information gain over the constant model](results/ext/info_gain_extended.png)
+
+| Fit window | Sequences | Omori fitted | Omori prior-weighted | RJ generic | Temporal ETAS |
+|---|---|---|---|---|---|
+| days 0-3 | 368 | +17.3 [+14.5, +20.6] | +17.6 [+14.8, +21.2] | +17.4 [+14.7, +20.7] | −25.7 [−43.4, −12.8] |
+| days 0-7 | 402 | +10.6 [+8.7, +12.9] | +10.7 [+8.8, +13.2] | +10.5 [+8.7, +12.9] | −28.4 [−46.8, −15.2] |
+| days 0-14 | 423 | +6.6 [+5.1, +8.3] | +6.7 [+5.2, +8.3] | +6.5 [+5.1, +8.1] | −20.5 [−34.4, −10.1] |
+
+Information gain over the constant model, nats per test aftershock, with 95% bootstrap intervals over sequences.
+
+**Findings.**
+1. **The prior-weighted Omori fit is the best model at every window**, by a small margin over the fitted and generic
+   Omori models, and it is the best calibrated: the median observed/expected total is 1.03 to 1.10, against 1.21 to
+   1.38 for the unconstrained fit, which under-forecasts.
+2. **ETAS fitted to a single short sequence over-forecasts badly.** It still beats the constant model on 303 to 343
+   sequences, but it beats the prior-weighted Omori fit on only 50 of 368 (3 days), 74 of 402 (7 days) and 104 of
+   423 (14 days). The median sequence sees only 0.35 to 0.40 of the aftershocks ETAS expects, and its simulated 95%
+   range contains the observed total in 30%, 42% and 53% of sequences.
+3. **The loss is concentrated in explosive simulations.** In 47 to 61 sequences per window some simulated
+   continuations hit the 20,000-event cap, and the worst 5% of sequences carry 57% to 85% of ETAS's total
+   log-likelihood loss against the prior-weighted Omori fit. Even without capped runs, the median observed/expected
+   ratio is only 0.54 to 0.58.
+
+With a few days of data from one sequence, the secondary-triggering parameters of ETAS are poorly determined, and
+the simulated mean is pulled up by near-critical branching. Operational ETAS systems avoid this by fitting the
+triggering parameters on many past sequences of a region and keeping only the productivity sequence-specific; that
+is the natural next step here.
+
 ## Limitations
 - A global catalogue at M ≥ 4.5 misses many small aftershocks. Completeness is worse in the first hours and in
   poorly instrumented regions.
 - Circle searches can include unrelated background events.
 - The generic parameters were derived for California and are applied worldwide here on purpose, as a reference.
-- This is not ETAS: secondary aftershock triggering is not modelled.
+- ETAS is fitted on each sequence alone, with alpha fixed at 0.8; the results above say nothing about ETAS fitted
+  on regional catalogues, as used operationally.
 - This is a research audit, not an operational forecast. It must not be used for warnings or safety decisions.
 
 ## References
 - Utsu, T., Ogata, Y. and Matsu'ura, R. S. (1995). The centenary of the Omori formula for a decay law of aftershock
   activity. *J. Phys. Earth* 43, 1-33.
+- Ogata, Y. (1988). Statistical models for earthquake occurrences and residual analysis for point processes.
+  *J. Am. Stat. Assoc.* 83, 9-27.
 - Reasenberg, P. A. and Jones, L. M. (1989). Earthquake hazard after a mainshock in California. *Science* 243,
   1173-1176.
 - Wells, D. L. and Coppersmith, K. J. (1994). New empirical relationships among magnitude, rupture length, rupture

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Aftershock Rate Audit: out-of-sample tests of simple aftershock rate models on M6.5+ mainshocks, 2000-2023"
-version: 0.1.0
-date-released: 2026-12-07
+version: 0.2.0
+date-released: 2026-12-26
 authors:
   - family-names: Hussain
     given-names: Muzammal

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aftershock-rate-audit"
-version = "0.1.0"
+version = "0.2.0"
 description = "How well do simple decay-rate models forecast aftershock counts? A multi-sequence audit on USGS ComCat"
 requires-python = ">=3.9"
 authors = [{ name = "Muzammal Hussain" }]
